@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --obsidian-950: #06080f;
+  --obsidian-900: #0c101d;
+  --obsidian-850: #111729;
+  --obsidian-800: #172038;
+  --obsidian-700: #222f52;
+
+  --gold-200: #fef08a;
+  --gold-300: #fcd34d;
+  --gold-400: #fbbf24;
+  --gold-500: #d99b26;
+  --gold-600: #a16812;
+  --gold-700: #6b430b;
+
+  --scrollbar-thumb: #6b5324;
+  --scrollbar-track: #0b0f1c;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100dvw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 50% 25%, #131b31 0%, #07090f 75%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Custom Bespoke Cursors (Authored SVG vectors for all 5 VXA-OS Cursor States) */
+.vxa-cursor-none {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L22 11 L13 14 L18 23 L14 25 L9 16 L4 22 Z' fill='%23111729' stroke='%23fbbf24' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 5 L17 11 L11 13 Z' fill='%23fde68a' opacity='0.75'/%3E%3C/svg%3E") 3 2, default;
+}
+.vxa-cursor-event {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Crect x='3' y='5' width='24' height='17' rx='5' fill='%230f172a' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M10 22 L8 27 L15 22 Z' fill='%230f172a' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='13.5' r='1.8' fill='%23bae6fd'/%3E%3Ccircle cx='15' cy='13.5' r='1.8' fill='%23bae6fd'/%3E%3Ccircle cx='20' cy='13.5' r='1.8' fill='%23bae6fd'/%3E%3C/svg%3E") 15 15, pointer;
+}
+.vxa-cursor-enemy {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M4 4 L14 7 L24 17 L21 20 L11 10 Z' fill='%23ef4444' stroke='%23fef2f2' stroke-width='1.5'/%3E%3Cpath d='M18 22 L25 15 L27 17 L20 24 Z' fill='%23fbbf24'/%3E%3Cpath d='M22 21 L27 26 L25 28 L20 23 Z' fill='%23991b1b' stroke='%23fbbf24' stroke-width='1.2'/%3E%3C/svg%3E") 4 4, crosshair;
+}
+.vxa-cursor-player {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='11' fill='rgba(16,185,129,0.18)' stroke='%2334d399' stroke-width='2'/%3E%3Ccircle cx='15' cy='12' r='3.5' fill='%23a7f3d0'/%3E%3Cpath d='M9 21 C9 17.5 21 17.5 21 21' fill='none' stroke='%23a7f3d0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 15 15, pointer;
+}
+.vxa-cursor-drop {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 3 L25 11 L21 25 L9 25 L5 11 Z' fill='%2378350f' stroke='%23fde047' stroke-width='2'/%3E%3Ccircle cx='15' cy='15' r='4' fill='%23fef08a'/%3E%3C/svg%3E") 15 15, grab;
+}
+
+@layer components {
+  /* Ornate Handcrafted Dark-Fantasy Panels ("Dark Obsidian & Astral Gold") */
+  .rpg-window {
+    background: linear-gradient(180deg, rgba(18, 25, 44, 0.96) 0%, rgba(10, 14, 26, 0.98) 100%);
+    border: 1px solid rgba(217, 155, 38, 0.55);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(6, 8, 15, 0.95),
+      inset 0 1px 0 rgba(254, 240, 138, 0.22),
+      inset 0 0 24px rgba(0, 0, 0, 0.55);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+
+  .rpg-window-header {
+    background: linear-gradient(90deg, rgba(35, 26, 14, 0.92) 0%, rgba(23, 32, 56, 0.95) 50%, rgba(35, 26, 14, 0.92) 100%);
+    border-bottom: 1px solid rgba(217, 155, 38, 0.45);
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.18);
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+  }
+
+  .rpg-card {
+    background: linear-gradient(180deg, rgba(20, 28, 49, 0.88) 0%, rgba(11, 15, 28, 0.92) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+  }
+
+  .rpg-slot {
+    background: radial-gradient(circle at 50% 35%, rgba(26, 36, 62, 0.95) 0%, rgba(9, 13, 24, 0.98) 100%);
+    border: 1px solid rgba(217, 155, 38, 0.28);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.75),
+      0 1px 0 rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    transition: border-color 140ms ease-out, box-shadow 140ms ease-out, scale 120ms ease-out;
+  }
+
+  .rpg-slot:hover {
+    border-color: rgba(251, 191, 36, 0.8);
+    box-shadow:
+      inset 0 1px 4px rgba(251, 191, 36, 0.2),
+      0 0 10px rgba(251, 191, 36, 0.22);
+  }
+
+  /* Tactile RPG Buttons & Inputs (modern-web-guidance natural interactions) */
+  .rpg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    border-radius: 7px;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(217, 155, 38, 0.55);
+    background: linear-gradient(180deg, #283558 0%, #161f36 100%);
+    color: #f8fafc;
+    box-shadow:
+      0 3px 10px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: box-shadow 150ms ease-out, scale 150ms ease-out, border-color 150ms ease-out, filter 150ms ease-out;
+  }
+  .rpg-btn:hover:not(:disabled) {
+    border-color: #fbbf24;
+    box-shadow:
+      0 4px 14px rgba(251, 191, 36, 0.25),
+      inset 0 1px 0 rgba(254, 240, 138, 0.35);
+    filter: brightness(1.08);
+  }
+  .rpg-btn:active:not(:disabled) {
+    scale: 0.97;
+  }
+  .rpg-btn:disabled {
+    opacity: 0.42;
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+  }
+
+  .rpg-btn-gold {
+    background: linear-gradient(180deg, #d99b26 0%, #925c0e 100%);
+    border-color: #fde68a;
+    color: #fffbeb;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  }
+  .rpg-btn-crimson {
+    background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+    border-color: #f87171;
+    color: #fef2f2;
+  }
+  .rpg-btn-emerald {
+    background: linear-gradient(180deg, #059669 0%, #065f46 100%);
+    border-color: #6ee7b7;
+    color: #ecfdf5;
+  }
+
+  .rpg-input {
+    background: rgba(6, 9, 17, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 6px;
+    padding: 0.42rem 0.65rem;
+    color: #f1f5f9;
+    font-size: 0.875rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    user-select: text;
+  }
+  .rpg-input:focus {
+    border-color: #fbbf24;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.65),
+      0 0 0 2px rgba(251, 191, 36, 0.28);
+    outline: none;
+  }
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Standard Scrollbar Styling + Legacy Fallback */
+.rpg-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+@supports not (scrollbar-color: auto) {
+  .rpg-scroll {
+    scrollbar-width: auto;
+  }
+  .rpg-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .rpg-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  .rpg-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Safe-area utility for Mobile Landscape notches */
+.safe-pad {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}

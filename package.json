@@ -1,0 +1,29 @@
+{
+  "name": "vxaos-modern-monorepo",
+  "version": "2.1.6",
+  "private": true,
+  "description": "VXA-OS Complete Modern Cross-Platform Engine & Client (Web, PC Native Tauri, Mobile Native Capacitor) + Ruby Server",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "sync-data": "node tools/sync-data.mjs",
+    "dev": "node tools/dev-runner.mjs",
+    "dev:server": "node tools/run-ruby-server.mjs",
+    "dev:bridge": "npm --workspace @vxaos/ws-bridge run dev",
+    "dev:client": "npm --workspace @vxaos/client run dev",
+    "build": "npm --workspace @vxaos/protocol run build && npm --workspace @vxaos/ws-bridge run build && npm --workspace @vxaos/client run build",
+    "typecheck": "npm --workspace @vxaos/protocol run typecheck && npm --workspace @vxaos/ws-bridge run typecheck && npm --workspace @vxaos/client run typecheck",
+    "test:protocol": "node tools/test-protocol-e2e.mjs",
+    "desktop:dev": "npm --workspace @vxaos/client run tauri:dev",
+    "desktop:build": "npm --workspace @vxaos/client run tauri:build",
+    "mobile:sync": "npm --workspace @vxaos/client run cap:sync"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

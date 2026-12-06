@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tools/
+apps/client/dist/
+apps/client/src-tauri/target/
+apps/client/android/
+apps/client/ios/
+*.log
+node_modules/
+backup/
